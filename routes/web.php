@@ -525,3 +525,4 @@ Route::post('/transactions/reset', function (Request $request) {
     $request->session()->put('glow_transactions', []);
     return back()->with('ok', 'Riwayat transaksi berhasil dikosongkan.');
 })->name('transactions.reset');
+Route::view('/movements', 'movements.index')->name('movements.index');
