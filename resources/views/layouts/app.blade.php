@@ -34,7 +34,7 @@
             padding: 24px 16px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             border-right: 1px solid rgba(207, 165, 123, 0.22);
         }
         .brand {
@@ -62,18 +62,30 @@
             border-radius: 12px;
             font-size: 14px;
             font-weight: 600;
-            display: block;
-            transition: background .15s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background .15s ease, color .15s ease;
         }
-        aside a:hover {
-            background: rgba(207, 165, 123, 0.14);
-        }
+        aside a svg { width: 18px; height: 18px; flex-shrink: 0; }
+        aside a:hover { background: rgba(207, 165, 123, 0.14); }
         aside a.active {
             background: #fffdfb;
             color: var(--accent-dark);
             font-weight: 700;
             box-shadow: 0 6px 16px rgba(0,0,0,0.16);
         }
+        .nav-badge {
+            margin-left: auto;
+            background: #d9485f;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            line-height: 1.2;
+        }
+        aside a.active .nav-badge { background: var(--accent-dark); color: #fffdfb; }
         .cashier-box {
             margin-top: 10px;
             padding: 12px;
@@ -89,10 +101,7 @@
             margin-bottom: 8px;
             font-weight: 700;
         }
-        .cashier-pills {
-            display: flex;
-            gap: 6px;
-        }
+        .cashier-pills { display: flex; gap: 6px; }
         .cashier-pill {
             flex: 1;
             text-align: center;
@@ -122,10 +131,7 @@
             justify-content: space-between;
             gap: 10px;
         }
-        .side-meta {
-            line-height: 1.45;
-            min-width: 0;
-        }
+        .side-meta { line-height: 1.45; min-width: 0; }
         .logout-btn {
             padding: 8px 12px;
             border-radius: 10px;
@@ -138,71 +144,11 @@
             white-space: nowrap;
             flex-shrink: 0;
         }
-        .logout-btn:hover {
-            background: rgba(207, 165, 123, 0.2);
-        }
-        main {
-            flex: 1;
-            padding: 28px 32px;
-            min-width: 0;
-        }
-        .pos-decor-strip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            background: linear-gradient(120deg, #fffdfb 0%, #f6ece6 100%);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 12px 16px;
-            margin-bottom: 18px;
-        }
-        .pos-decor-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .pos-face-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            background: var(--accent-soft);
-            border: 1px solid var(--line);
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-        }
-        .pos-staff-select {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .staff-btn {
-            padding: 7px 12px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            background: #fffdfb;
-            color: var(--ink);
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-        }
-        .staff-btn.active {
-            background: var(--accent-dark);
-            color: #fffdfb;
-            border-color: var(--accent-dark);
-        }
+        main { flex: 1; padding: 28px 32px; min-width: 0; }
         @media (max-width: 900px) {
             body { flex-direction: column; }
             aside { width: 100%; }
             main { padding: 20px; }
-            .pos-decor-strip { flex-direction: column; align-items: flex-start; }
-        }
-        @media print {
-            aside, .pos-decor-strip { display: none !important; }
-            main { padding: 0 !important; }
         }
     </style>
 </head>
@@ -217,11 +163,29 @@
             </div>
         </div>
 
-        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
-        <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'active' : '' }}">Stok &amp; Kadaluwarsa</a>
-        <a href="{{ route('pos.index') }}" class="{{ request()->routeIs('pos.*') ? 'active' : '' }}">Kasir (POS)</a>
-        <a href="{{ route('transactions.index') }}" class="{{ request()->routeIs('transactions.*') ? 'active' : '' }}">Riwayat Transaksi</a>
-        <a href="{{ route('settings.index') }}" class="{{ request()->routeIs('settings.*') ? 'active' : '' }}">Pengaturan</a>
+        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Dashboard</span>
+        </a>
+        <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <span>Stok &amp; Kadaluwarsa</span>
+            @if(!empty($criticalCount ?? 0))
+                <span class="nav-badge">{{ $criticalCount }}</span>
+            @endif
+        </a>
+        <a href="{{ route('pos.index') }}" class="{{ request()->routeIs('pos.*') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/></svg>
+            <span>Kasir (POS)</span>
+        </a>
+        <a href="{{ route('transactions.index') }}" class="{{ request()->routeIs('transactions.*') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16l4-2 4 2 4-2 4 2V8z"/></svg>
+            <span>Riwayat Transaksi</span>
+        </a>
+        <a href="{{ route('settings.index') }}" class="{{ request()->routeIs('settings.*') ? 'active' : '' }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Pengaturan</span>
+        </a>
 
         <div class="cashier-box">
             <div class="cashier-title">Tim Kasir Aktif</div>
@@ -244,31 +208,6 @@
     </aside>
 
     <main>
-        @if(request()->routeIs('pos.*'))
-            <div class="pos-decor-strip">
-                <div class="pos-decor-left">
-                    <div class="pos-face-badge" aria-hidden="true">
-                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M16 5C10.8 5 7.5 9.2 7.5 14.8C7.5 21.4 11.4 26.5 16 26.5C20.6 26.5 24.5 21.4 24.5 14.8C24.5 9.2 21.2 5 16 5Z" stroke="#5c2d35" stroke-width="1.8"/>
-                            <path d="M11.5 14.5C12.3 13.7 13.4 13.7 14.2 14.5M17.8 14.5C18.6 13.7 19.7 13.7 20.5 14.5" stroke="#5c2d35" stroke-width="1.7" stroke-linecap="round"/>
-                            <path d="M13.5 20.2C14.8 21.4 17.2 21.4 18.5 20.2" stroke="#a45a63" stroke-width="1.7" stroke-linecap="round"/>
-                            <circle cx="10.8" cy="17.8" r="1.5" fill="#e6c3b8"/>
-                            <circle cx="21.2" cy="17.8" r="1.5" fill="#e6c3b8"/>
-                            <path d="M26.5 6.5L27.2 8.2L29 8.9L27.2 9.6L26.5 11.3L25.8 9.6L24 8.9L25.8 8.2L26.5 6.5Z" fill="#cfa57b"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div style="font-weight:800;font-size:14px;">Counter Kasir Skincare Glow</div>
-                        <div style="font-size:12px;color:var(--muted);">Petugas bertugas: <strong id="posCashierLabel">{{ $activeCashier }}</strong></div>
-                    </div>
-                </div>
-                <div class="pos-staff-select">
-                    <button type="button" class="staff-btn {{ $activeCashier === 'Selga' ? 'active' : '' }}" onclick="setCashier('Selga')">Kasir: Selga</button>
-                    <button type="button" class="staff-btn {{ $activeCashier === 'Awa' ? 'active' : '' }}" onclick="setCashier('Awa')">Kasir: Awa</button>
-                </div>
-            </div>
-        @endif
-
         @yield('content')
     </main>
 
@@ -285,15 +224,8 @@
                 document.querySelectorAll('.cashier-pill').forEach(el => {
                     el.classList.toggle('active', el.textContent.trim() === name);
                 });
-                document.querySelectorAll('.staff-btn').forEach(el => {
-                    el.classList.toggle('active', el.textContent.includes(name));
-                });
                 const sideLbl = document.getElementById('sidebarCashierLabel');
-                const posLbl = document.getElementById('posCashierLabel');
                 if (sideLbl) sideLbl.textContent = name;
-                if (posLbl) posLbl.textContent = name;
-                const cashierInput = document.getElementById('cashierInput');
-                if (cashierInput) cashierInput.value = name;
             });
         }
     </script>
